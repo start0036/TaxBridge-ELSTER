@@ -1,41 +1,41 @@
-# Roadmap
+# Entwicklungsplan
 
-## Phase 1 — Product foundation
+## Phase 1 – Produktgrundlage
 
-- product scope and user groups;
-- UStVA-first data model;
-- form registry;
-- security baseline;
-- synthetic fixtures.
+- Produktumfang und Zielgruppen;
+- UStVA-zentriertes Datenmodell;
+- Formular- und Feldregister;
+- Sicherheitsgrundlagen;
+- synthetische Testdaten.
 
-## Phase 2 — Offline prototype
+## Phase 2 – Lokaler Prototyp
 
-- local form editor;
-- deterministic validation;
-- XML mapping boundary;
-- review report;
-- automated tests.
+- lokale Formularerfassung;
+- deterministische Vorprüfung;
+- XML-Abbildungsgrenze;
+- Prüfbericht;
+- automatisierte Tests.
 
-## Phase 3 — Official developer process
+## Phase 3 – Offizieller Entwicklerprozess
 
-- register as ELSTER software manufacturer/developer;
-- request access to the official developer area and ERiC materials;
-- review supported platforms and release requirements;
-- integrate official schemas and plausibility documentation.
+- Registrierung als ELSTER-Softwarehersteller bzw. Entwickler;
+- Beantragung des offiziellen Entwicklerbereichs und der vorgesehenen ERiC-Ressourcen;
+- Prüfung der unterstützten Plattformen und Veröffentlichungsanforderungen;
+- Integration der offiziellen Schemata und Plausibilitätsdokumentation.
 
-## Phase 4 — Official integration
+## Phase 4 – Offizielle Integration
 
-- ERiC adapter;
-- official validation;
-- test transmissions;
-- response and protocol handling;
-- manufacturer/product approval steps.
+- ERiC-Adapter;
+- offizielle technische Prüfung;
+- Testübermittlungen;
+- Verarbeitung von Antworten und Protokollen;
+- erforderliche Hersteller- und Produktprüfungen.
 
-## Phase 5 — Product expansion
+## Phase 5 – Produkterweiterung
 
 - EÜR;
-- Einkommensteuer-related workflows;
-- Gewerbesteuer and Körperschaftsteuer;
-- professional multi-client workflows;
-- payroll-related workflows;
-- ERP/accounting integrations.
+- einkommensteuerbezogene Prozesse;
+- Gewerbesteuer und Körperschaftsteuer;
+- professionelle Mehrmandantenprozesse;
+- lohnsteuerbezogene Prozesse;
+- Integrationen zu ERP- und Buchhaltungssystemen.
