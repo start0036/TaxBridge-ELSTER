@@ -1,60 +1,60 @@
-# Product scope
+# Produktumfang
 
-## User groups
+## Zielgruppen
 
-### Freiberufler and Einzelunternehmen
+### Freiberufler und Einzelunternehmen
 
-- structured income and expense capture;
-- invoice and transaction import;
-- EÜR-oriented preparation;
-- UStVA preparation;
-- understandable validation messages.
+- strukturierte Erfassung von Einnahmen und Ausgaben;
+- Import von Rechnungs- und Transaktionsdaten;
+- Vorbereitung der EÜR;
+- Vorbereitung der UStVA;
+- verständliche Prüfungs- und Fehlermeldungen.
 
-### Small and medium-sized businesses
+### Kleine und mittlere Unternehmen
 
-- multiple users and approval roles;
-- reusable company master data;
-- accounting-system imports;
-- period closing;
-- audit trails;
-- later expansion to corporate tax workflows.
+- mehrere Benutzer und Freigaberollen;
+- wiederverwendbare Unternehmensstammdaten;
+- Importe aus Buchhaltungs- und ERP-Systemen;
+- Periodenabschluss;
+- Änderungs- und Prüfprotokolle;
+- spätere Erweiterung um weitere Steuerprozesse.
 
-### Steuerkanzleien and service providers
+### Steuerkanzleien und Dienstleister
 
-- multiple clients;
-- separation of client data;
-- review queues;
-- handover and protocol management;
-- controlled permissions.
+- getrennte Mandanten;
+- kontrollierte Zugriffsrechte;
+- Prüfungswarteschlangen;
+- Übergabe- und Protokollfunktionen;
+- nachvollziehbare Freigaben.
 
-### Payroll and finance departments
+### Finanz- und Lohnabrechnungsabteilungen
 
-- future payroll-related tax workflows;
-- data exports and ERP integration;
-- versioned submission history.
+- spätere lohnsteuerbezogene Prozesse;
+- Datenexporte und ERP-Integration;
+- versionierte Übermittlungshistorie.
 
-## First milestone: UStVA
+## Erster Meilenstein: UStVA
 
-The first milestone is not an attempt to implement every German tax form. It is a controlled end-to-end workflow for one concrete data family:
+Der erste Meilenstein versucht nicht, sämtliche deutschen Steuerformulare gleichzeitig umzusetzen. Er konzentriert sich auf einen kontrollierten End-to-End-Prozess:
 
 ```text
-Business transactions
-  -> tax classification
-  -> UStVA data model
-  -> field mapping
-  -> consistency checks
-  -> review report
-  -> XML boundary
-  -> official adapter later
+Geschäftsvorgänge
+  -> steuerliche Klassifizierung
+  -> UStVA-Datenmodell
+  -> Feldzuordnung
+  -> Konsistenzprüfung
+  -> Prüfbericht
+  -> XML-Grenze
+  -> offizielle Schnittstelle zu einem späteren Zeitpunkt
 ```
 
-## Non-goals
+## Klare Nicht-Ziele
 
-The first milestone will not:
+Der erste Meilenstein wird nicht:
 
-- provide individual tax advice;
-- promise legally binding tax calculations;
-- submit data without explicit confirmation;
-- store ELSTER credentials;
-- copy or redistribute restricted ERiC materials;
-- pretend that a mock validator is an official ELSTER validator.
+- individuelle Steuerberatung leisten;
+- eine rechtsverbindliche Steuerberechnung versprechen;
+- Daten ohne ausdrückliche Bestätigung übermitteln;
+- ELSTER-Zugangsdaten speichern;
+- vertrauliche ERiC-Unterlagen kopieren oder weiterverbreiten;
+- eine eigene Vorprüfung als offizielle ELSTER-Prüfung darstellen.
