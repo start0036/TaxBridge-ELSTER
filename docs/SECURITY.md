@@ -1,29 +1,29 @@
-# Security and data protection
+# Sicherheit und Datenschutz
 
-Tax data is highly sensitive. TaxBridge follows a security-first development approach.
+Steuerdaten sind besonders schützenswert. TaxBridge verfolgt deshalb einen sicherheitsorientierten Entwicklungsansatz.
 
-## Repository rules
+## Regeln für dieses öffentliche Repository
 
-- no real taxpayer data;
-- no certificates, passwords, tokens or private keys;
-- synthetic fixtures only;
-- dependency and secret scanning;
-- clear separation of public documentation and private test environments.
+- keine echten Steuerdaten;
+- keine Zertifikate, Passwörter, Zugriffstoken oder privaten Schlüssel;
+- ausschließlich synthetische Testdaten;
+- Prüfung auf versehentlich veröffentlichte Geheimnisse;
+- klare Trennung zwischen öffentlicher Dokumentation und privaten Testumgebungen.
 
-## Application rules
+## Regeln für die Anwendung
 
-- least-privilege access;
-- encryption in transit and at rest;
-- explicit user confirmation before transmission;
-- immutable audit events for important changes;
-- configurable retention and deletion;
-- export of user-owned data;
-- separate tenant boundaries for future professional workflows.
+- Zugriffe nach dem Prinzip der geringsten Berechtigung;
+- Verschlüsselung bei Übertragung und Speicherung;
+- ausdrückliche Benutzerbestätigung vor einer Übermittlung;
+- unveränderbare Protokollereignisse für wesentliche Änderungen;
+- konfigurierbare Aufbewahrung und Löschung;
+- Export der vom Benutzer eingebrachten Daten;
+- getrennte Mandantenbereiche für spätere professionelle Nutzung.
 
-## ERiC boundary
+## Abgrenzung der ERiC-Komponenten
 
-Official ERiC libraries and restricted developer materials are not committed to this public repository. They will be installed only in controlled development or deployment environments in accordance with the applicable official conditions.
+Offizielle ERiC-Bibliotheken und möglicherweise zugangsbeschränkte Entwicklerunterlagen werden nicht in dieses öffentliche Repository eingecheckt. Sie werden nur in kontrollierten Entwicklungs- oder Betriebsumgebungen und im Rahmen der jeweils geltenden offiziellen Bedingungen eingesetzt.
 
-## Responsible disclosure
+## Meldung von Sicherheitsproblemen
 
-Please do not publish personal tax data or credentials in issues. Security reports should be sent privately to the repository owner before public disclosure.
+Bitte keine personenbezogenen Steuerdaten oder Zugangsdaten in Issues veröffentlichen. Sicherheitsprobleme sollen vor einer öffentlichen Veröffentlichung vertraulich an den Repository-Inhaber gemeldet werden.
