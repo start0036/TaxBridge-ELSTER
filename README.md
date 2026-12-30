@@ -1,120 +1,102 @@
 # TaxBridge ELSTER
 
-**German tax data, forms, validation and future ELSTER/ERiC integration**
+**Deutsche Steuersoftware für Datenerfassung, Formularlogik, Plausibilitätsprüfung und eine spätere ELSTER-/ERiC-Integration**
 
-TaxBridge ELSTER is an independent software project for preparing, explaining and validating German tax data. The product is designed for freelancers, sole traders, small and medium-sized businesses, tax offices and payroll/accounting service providers.
+> **Projektstatus:** aktive Produktentwicklung, derzeit vor der ERiC-Integration.  
+> **Wichtiger Hinweis:** TaxBridge ELSTER ist kein offizielles ELSTER-Produkt und behauptet derzeit keinen Zugang zum ELSTER-Produktionssystem.
 
-> **Project status:** active product development / pre-ERiC integration  
-> **Important:** TaxBridge is not an official ELSTER product and does not currently claim access to ERiC or the ELSTER production system.
+## Produktidee
 
-## Product vision
+TaxBridge soll steuerlich relevante Unternehmensdaten einmal strukturiert erfassen und anschließend nachvollziehbar auf die benötigten deutschen Steuerformulare abbilden.
 
-Tax software should not force users to copy the same information into several complicated forms. TaxBridge is designed as a structured workflow:
+Der geplante Ablauf:
 
-1. Capture business and accounting data once.
-2. Map the data to the relevant German tax forms.
-3. Explain dependencies between fields and forms.
-4. Validate the data before submission.
-5. Show the user every blocking error and warning.
-6. Let the user approve the final dataset.
-7. Use the official ELSTER/ERiC integration for final validation and transmission once access is approved.
+1. Unternehmens-, Rechnungs- und Transaktionsdaten erfassen oder importieren.
+2. Daten steuerlich klassifizieren und den relevanten Formularfeldern zuordnen.
+3. Abhängigkeiten zwischen Feldern und Formularen verständlich darstellen.
+4. Daten lokal vorprüfen und widersprüchliche Angaben anzeigen.
+5. Fehler, Warnungen und fehlende Angaben mit einer verständlichen Begründung ausgeben.
+6. Den endgültigen Datensatz durch den Benutzer freigeben lassen.
+7. Nach offizieller Freigabe die ERiC-Komponente für die abschließende Prüfung und Übermittlung verwenden.
 
-## Initial product scope
+## Erster Produktumfang
 
-The first product milestone focuses on:
+Der erste Entwicklungsschritt konzentriert sich auf:
 
-- Umsatzsteuer-Voranmeldung (UStVA)
-- Einnahmenüberschussrechnung (EÜR)
-- structured invoice and transaction data
-- field and form dependency modelling
-- year-specific tax data versions
-- offline pre-validation
-- review reports and audit trails
-- XML generation behind a versioned adapter boundary
+- Umsatzsteuer-Voranmeldung (UStVA);
+- Einnahmenüberschussrechnung (EÜR);
+- strukturierte Rechnungs- und Transaktionsdaten;
+- ein versioniertes Formular- und Feldregister;
+- Abhängigkeiten zwischen Formularfeldern;
+- jahresbezogene Datenmodelle;
+- lokale Vorprüfung ohne Übermittlung;
+- Prüfberichte und nachvollziehbare Änderungsprotokolle;
+- eine versionierte XML-Abbildung.
 
-The platform is designed to expand later to Einkommensteuer, Gewerbesteuer, Körperschaftsteuer, Lohnsteuer and professional multi-client workflows. The roadmap is deliberately staged; the project does not claim that every form is already implemented.
+Später kann das Produkt um Einkommensteuer-, Gewerbesteuer-, Körperschaftsteuer- und Lohnsteuer-Prozesse sowie professionelle Mehrmandantenfunktionen erweitert werden. Es wird ausdrücklich nicht behauptet, dass alle Formulare bereits umgesetzt sind.
 
-## Architecture
+## Technische Architektur
 
 ```text
-User interface
-      |
-TaxBridge domain model
-      |
-Form knowledge graph and validation engine
-      |
-Versioned XML mapping layer
-      |
-Offline pre-validator / mock ERiC adapter
-      |
-Official ERiC adapter (developer access required)
-      |
-ELSTER validation and transmission
+Benutzeroberfläche
+        |
+Internes TaxBridge-Datenmodell
+        |
+Formularregister und Prüfungslogik
+        |
+Versionierte XML-Abbildung
+        |
+Lokale Vorprüfung / simulierte ERiC-Schnittstelle
+        |
+Offizielle ERiC-Schnittstelle (Entwicklerzugang erforderlich)
+        |
+ELSTER-Prüfung und Übermittlung
 ```
 
-The product-specific user interface, data model, explanations and workflow are independent from ERiC. ERiC is planned as the official validation and transmission adapter, not as the whole product.
+Die Benutzeroberfläche, das interne Datenmodell, die Erklärungen und der Prüfprozess werden von TaxBridge entwickelt. ERiC ist als offizielle technische Komponente für die abschließende Prüfung und Übermittlung vorgesehen, nicht als Ersatz für das gesamte Produkt.
 
-## Offline validation strategy
+## Entwicklung ohne offiziellen Zugang
 
-Before official ERiC access is available, TaxBridge can develop:
+Vor dem Erhalt offizieller ERiC-Unterlagen können unabhängig entwickelt werden:
 
-- a versioned form and field registry;
-- XML schema-aware data structures;
-- field dependency rules;
-- calculation and consistency checks;
-- user-friendly error explanations;
-- synthetic test cases;
-- a mock transmission boundary.
+- ein versioniertes Formular- und Feldregister;
+- Datenstrukturen und XML-Abbildungen;
+- Feldabhängigkeiten und eigene Konsistenzprüfungen;
+- verständliche Fehlererklärungen;
+- synthetische Testfälle;
+- eine klar abgegrenzte simulierte Übertragungsschnittstelle.
 
-After official developer access is granted, the ERiC release documentation, schemas and plausibility rules can be integrated into the official adapter. No ERiC binaries, credentials or restricted materials are committed to this public repository.
+Es werden keine ERiC-Bibliotheken, Zugangsdaten oder vertraulichen Entwicklerunterlagen in dieses öffentliche Repository eingestellt.
 
-## Intended users
+## Zielgruppen
 
-- Freiberufler
-- Einzelunternehmen
-- small and medium-sized businesses
-- finance departments
-- Steuerkanzleien
-- bookkeeping and payroll service providers
-- software vendors integrating German tax workflows
+- Freiberufler und Einzelunternehmen;
+- kleine und mittlere Unternehmen;
+- Steuerkanzleien und Buchhaltungsdienstleister;
+- Finanz- und Lohnabrechnungsabteilungen;
+- Softwareanbieter mit deutschen Steuerprozessen.
 
-## Development roadmap
+## Sicherheitsgrundsätze
 
-- [x] Define product vision and user groups
-- [x] Define ERiC-independent architecture
-- [x] Define UStVA-first scope
-- [x] Create ELSTER developer application documentation
-- [ ] Implement the internal tax data model
-- [ ] Implement a first UStVA form registry
-- [ ] Implement offline pre-validation with synthetic data
-- [ ] Add XML mapping and schema tests
-- [ ] Register as an ELSTER software manufacturer/developer
-- [ ] Request access to the official Developer Test Kit / ERiC release
-- [ ] Integrate the official ERiC adapter
-- [ ] Complete official test and approval steps
-- [ ] Release a production-ready version
+- keine echten Steuerdaten im öffentlichen Repository;
+- ausschließlich synthetische Testdaten;
+- keine ELSTER-Zertifikate, Passwörter oder API-Schlüssel im Quellcode;
+- ausdrückliche Benutzerbestätigung vor jeder Übermittlung;
+- getrennte Entwicklungs-, Test- und Produktionsumgebungen;
+- Protokollierung wichtiger Änderungen und Übertragungsschritte;
+- Datenminimierung sowie Export- und Löschmöglichkeiten;
+- kein Reverse Engineering;
+- keine Behauptung einer offiziellen ELSTER-Zugehörigkeit.
 
-## Security and compliance principles
+## Dokumentation
 
-- no real taxpayer data in this repository;
-- synthetic fixtures only;
-- no ELSTER passwords, certificates or API keys in source control;
-- explicit user approval before transmission;
-- separate development, test and production environments;
-- audit logging for imports, changes, validation and transmission;
-- data minimisation and user-controlled deletion/export;
-- no reverse engineering of ELSTER;
-- no claim of official ELSTER affiliation.
+- [Produktumfang](docs/PRODUCT-SCOPE.md)
+- [Technische Architektur](docs/TECHNICAL-ARCHITECTURE.md)
+- [Erklärung zur ELSTER-Entwicklerregistrierung](docs/ELSTER-REGISTRATION.md)
+- [Konzept der lokalen UStVA-Vorprüfung](docs/USTVA-OFFLINE-VALIDATION.md)
+- [Sicherheit und Datenschutz](docs/SECURITY.md)
+- [Entwicklungsplan](ROADMAP.md)
 
-## Documents
+## Haftungshinweis
 
-- [Product scope](docs/PRODUCT-SCOPE.md)
-- [Technical architecture](docs/TECHNICAL-ARCHITECTURE.md)
-- [ELSTER developer registration statement](docs/ELSTER-REGISTRATION.md)
-- [UStVA offline validation concept](docs/USTVA-OFFLINE-VALIDATION.md)
-- [Security and data protection](docs/SECURITY.md)
-- [Roadmap](ROADMAP.md)
-
-## Disclaimer
-
-TaxBridge ELSTER is software under development. It is not tax, legal or financial advice and does not replace a qualified tax adviser. Official transmission capability depends on successful registration, technical integration and approval through the ELSTER developer process.
+TaxBridge ELSTER befindet sich in der Entwicklung. Das Projekt stellt keine Steuer- oder Rechtsberatung dar und ersetzt keine qualifizierte steuerliche Beratung. Eine offizielle Übermittlung hängt von der erfolgreichen Registrierung, der technischen Integration und der jeweiligen Freigabe im ELSTER-Entwicklerprozess ab.
